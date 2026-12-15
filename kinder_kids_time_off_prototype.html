@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinder Kids | Staff Time Off Portal</title>
+<style>
+:root{--navy:#173653;--blue:#28618b;--ink:#203040;--muted:#687887;--line:#dce3e9;--bg:#f3f6f8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+header{background:var(--navy);color:white;padding:18px max(20px,calc((100% - 1180px)/2))}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:700;letter-spacing:.08em;font-size:13px}.brand span{font-weight:400;letter-spacing:0;color:#c6d6e3;margin-left:10px}
+header h1{font-size:25px;margin:8px 0 0}.lang{display:flex;gap:4px}.lang button{padding:6px 10px;background:#315572;color:#e4edf4;border:1px solid #638099;font-size:12px}.lang button.active{background:#fff;color:var(--navy)}
+.wrap{max-width:1180px;margin:26px auto;padding:0 18px}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px;box-shadow:0 2px 8px #19344b0a}
+.login{max-width:440px;margin:65px auto}label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+input,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5dd;border-radius:7px;font:inherit;color:var(--ink)}
+button{border:0;border-radius:7px;padding:10px 15px;background:var(--blue);color:white;font-weight:700;cursor:pointer;font-size:14px}button:hover{filter:brightness(.95)}button.secondary{background:#eef2f5;color:#263746;border:1px solid var(--line)}button.danger{background:#fff0f1;color:#a42d3a;border:1px solid #f0c5ca}button:disabled{opacity:.45;cursor:not-allowed}
+.wide{width:100%}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.user{background:#f5f8fa;border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:14px}.eyebrow{font-size:11px;letter-spacing:.1em;font-weight:700;color:var(--muted)}
+.user h2{font-size:29px;margin:4px 0}.emp{color:var(--muted)}.emp strong{font-size:19px;color:var(--ink);margin-left:8px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#edf5f9;border:1px solid #d4e3ec;border-radius:10px;padding:14px 18px;margin-bottom:18px}.phnum{font-size:27px;font-weight:700;color:var(--navy)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.actions button{flex:1;min-width:180px}
+h2.section{font-size:20px;margin:0}.sub{color:var(--muted);font-size:13px;margin:4px 0 15px}
+.pill{display:inline-block;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}
+.approved{background:#e3f5e9;color:#176b36}.rejected{background:#fde8e8;color:#a32626}.pending{background:#fff2c9;color:#805b00}.cancelled{background:#f9e4f0;color:#8d3566}
+.summary,.legend{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0 16px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;min-width:790px}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid #e8edf1;font-size:13px}th{background:#f5f7f9;color:#526270;font-size:12px;white-space:nowrap}tr:last-child td{border-bottom:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}.full{grid-column:1/-1}.form-actions{display:flex;gap:9px;margin-top:18px}
+.note{font-size:12px;color:var(--muted);margin-top:13px}.notice{padding:11px 13px;background:#edf7f0;color:#205e36;border-radius:7px;margin:12px 0;font-size:13px}
+.month-name{font-weight:700;margin:17px 0 8px;color:var(--navy)}.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:17px}
+.weekday{font-size:11px;text-align:center;color:var(--muted);padding:5px 0;font-weight:700}
+.day{min-height:38px;border-radius:6px;border:1px solid #dce3e9;font-size:13px;padding:5px 2px}
+.day.available{background:#e3f5e9;border-color:#a7d9b5;color:#176b36;font-weight:700;cursor:pointer}
+.day.unavailable{background:#252a30;border-color:#252a30;color:white;cursor:not-allowed}
+.day.weekend,.day.blank{background:#edf0f2;border-color:#edf0f2;color:#a3abb2;cursor:not-allowed}
+.day.selected{background:#246b42;border:2px solid #124b2a;color:white}.day.in-range{background:#c8e8d1;border-color:#9bcdaa;color:#164d2a}
+.day:disabled{opacity:1}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.hint{background:#f5f8fa;border:1px solid var(--line);padding:10px 12px;border-radius:7px;font-size:13px;margin:10px 0}
+footer{text-align:center;color:#84919b;font-size:12px;padding:18px}
+@media(max-width:600px){.wrap{margin:14px auto;padding:0 10px}.panel{padding:15px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.user h2{font-size:25px}.day{min-height:34px;padding:3px 0}}
+@media print{body{background:white}.no-print{display:none!important}.wrap{max-width:none;margin:10px auto}.panel{box-shadow:none}}
+</style></head>
+<body>
+<header><div class="top"><div class="brand">KINDER KIDS <span>HUMAN RESOURCES</span></div><div class="lang"><button id="enBtn" class="active" onclick="setLang('en')">ENG</button><button id="jpBtn" onclick="setLang('jp')">JP</button></div></div><h1 id="portalTitle">Staff Time Off Portal</h1></header>
+<main class="wrap">
+<section id="login" class="panel login">
+<h2 id="loginTitle">Staff Login</h2><p class="sub" id="loginDesc">Please log in to access your time off applications.</p>
+<label id="employeeLabel" for="employee">Employee Number</label><input id="employee" value="215102">
+<label id="passwordLabel" for="password">Password</label><input id="password" type="password" placeholder="Enter password">
+<button class="wide" style="margin-top:18px" onclick="login()" id="loginBtn">Log In →</button><p class="note" style="text-align:center" id="demoLogin">Demonstration only — any login details are accepted.</p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="topline no-print"><span class="eyebrow" id="crumb">STAFF PORTAL / TIME OFF</span><button class="secondary" onclick="logout()" id="logoutBtn">Log out</button></div>
+<div class="user"><div class="eyebrow" id="employeeDetails">EMPLOYEE DETAILS</div><h2>Simon Griffin</h2><div class="emp"><span id="employeeNoText">Employee Number</span><strong>215102</strong></div></div>
+<div class="ph"><div><div class="eyebrow" id="phLabel">YOUR CURRENT PH COUNT</div><div class="sub" style="margin:3px 0 0" id="phSub">Paid holiday balance (demo)</div></div><div class="phnum">12.5 <span style="font-size:14px;font-weight:400" id="daysText">days</span></div></div>
+<nav class="actions no-print"><button onclick="showView('new')" id="makeBtn">＋ Make an Application</button><button class="secondary" onclick="showView('cancel')" id="cancelBtn">Cancel an Application</button><button class="secondary" onclick="showView('list')" id="historyBtn">Application History</button></nav>
+<div id="notice" class="notice hidden"></div>
+<section id="listView" class="panel">
+<h2 class="section" id="listTitle">My Applications</h2><p class="sub" id="listDesc">Applications awaiting approval are shown first, in the order they entered the approval queue. Other applications follow below.</p>
+<div class="summary"><span class="pill approved" id="legendApproved">Approved</span><span class="pill rejected" id="legendRejected">Not approved</span><span class="pill pending" id="legendPending">Awaiting approval</span><span class="pill cancelled" id="legendCancelled">Cancelled</span></div>
+<div class="table-wrap"><table><thead><tr><th id="thStart">Leave Start</th><th id="thEnd">Leave End</th><th id="thReturn">Return to Work</th><th id="thStatus">Status</th><th id="thUpdated">Last Updated</th></tr></thead><tbody id="applications"></tbody></table></div>
+<p class="note" id="fakeData">All dates and application records are fictional and provided for demonstration purposes only.</p>
+</section>
+<section id="newView" class="panel hidden">
+<h2 class="section" id="newTitle">New Time Off Application</h2><p class="sub" id="calendarInstruction">Select your leave dates from the calendar. The current month and next five months are displayed.</p>
+<div class="legend"><span><i class="dot" style="background:#e3f5e9;border:1px solid #a7d9b5"></i><span id="availableText">Available</span></span><span><i class="dot" style="background:#252a30"></i><span id="unavailableText">Unavailable</span></span><span><i class="dot" style="background:#edf0f2"></i><span id="weekendText">Weekend</span></span><span><i class="dot" style="background:#246b42"></i><span id="selectedText">Selected</span></span></div>
+<div id="calendarMonths"></div><div id="selectionHint" class="hint">Select an available date to set your leave start date.</div>
+<div class="form-grid">
+<div><label for="start" id="startLabel">Leave Start Date</label><input type="date" id="start" readonly></div>
+<div><label for="end" id="endLabel">Leave End Date</label><input type="date" id="end" readonly></div>
+<div><label for="returnDate" id="returnLabel">Return to Work Date</label><input type="date" id="returnDate" readonly></div>
+<div class="full"><label for="reason" id="reasonLabel">Reason / Comments</label><textarea id="reason" rows="3">Personal reasons</textarea></div></div>
+<div class="form-actions"><button id="submitBtn" onclick="submitApplication()" disabled>Submit Application</button><button class="secondary" onclick="showView('list')" id="backNew">Back</button></div>
+</section>
+<section id="cancelView" class="panel hidden"><h2 class="section" id="cancelTitle">Cancel an Application</h2><p class="sub" id="cancelDesc">Choose an active application to cancel.</p>
+<div class="table-wrap"><table><thead><tr><th id="cancelDatesHead">Leave Dates</th><th id="cancelReturnHead">Return to Work</th><th id="cancelStatusHead">Status</th><th id="cancelActionHead">Action</th></tr></thead><tbody id="cancellations"></tbody></table></div>
+<div class="form-actions"><button class="secondary" onclick="showView('list')" id="backCancel">Back to Applications</button></div></section>
+</section></main><footer id="footer">Kinder Kids · Human Resources · Time Off Management Prototype</footer>
+<script>
+const apps=[
+{id:1,start:"2026-11-16",end:"2026-11-17",ret:"2026-11-18",status:"Approved",updated:"2026-10-28"},
+{id:2,start:"2026-12-24",end:"2026-12-25",ret:"2026-12-28",status:"Awaiting final Approval",updated:"2026-11-30"},
+{id:3,start:"2027-01-04",end:"2027-01-06",ret:"2027-01-07",status:"Awaiting BM Approval",updated:"2026-12-02"},
+{id:4,start:"2026-10-12",end:"2026-10-13",ret:"2026-10-14",status:"Approved",updated:"2026-09-18"},
+{id:5,start:"2027-02-15",end:"2027-02-19",ret:"2027-02-22",status:"Not approved",updated:"2026-11-20"},
+{id:6,start:"2026-09-21",end:"2026-09-22",ret:"2026-09-23",status:"Approved",updated:"2026-09-05"},
+{id:7,start:"2027-03-01",end:"2027-03-03",ret:"2027-03-04",status:"Awaiting BM Approval",updated:"2026-12-01"},
+{id:8,start:"2026-08-10",end:"2026-08-14",ret:"2026-08-17",status:"Approved",updated:"2026-07-22"},
+{id:9,start:"2026-12-07",end:"2026-12-08",ret:"2026-12-09",status:"Cancelled",updated:"2026-11-25"},
+{id:10,start:"2027-04-05",end:"2027-04-07",ret:"2027-04-08",status:"Awaiting final Approval",updated:"2026-12-02"}];
+let nextId=11,lang='en',chosenStart=null,chosenEnd=null;
+const T={
+en:{portal:'Staff Time Off Portal',login:'Staff Login',loginDesc:'Please log in to access your time off applications.',emp:'Employee Number',password:'Password',loginBtn:'Log In →',demo:'Demonstration only — any login details are accepted.',crumb:'STAFF PORTAL / TIME OFF',logout:'Log out',details:'EMPLOYEE DETAILS',ph:'YOUR CURRENT PH COUNT',phsub:'Paid holiday balance (demo)',days:'days',make:'＋ Make an Application',cancel:'Cancel an Application',history:'Application History',list:'My Applications',listDesc:'Applications awaiting approval are shown first, in the order they entered the approval queue. Other applications follow below.',approved:'Approved',rejected:'Not approved',pending:'Awaiting approval',cancelled:'Cancelled',start:'Leave Start',end:'Leave End',return:'Return to Work',status:'Status',updated:'Last Updated',fake:'All dates and application records are fictional and provided for demonstration purposes only.',newTitle:'New Time Off Application',instruction:'Select your leave dates from the calendar. The current month and next five months are displayed.',available:'Available',unavailable:'Unavailable',weekend:'Weekend',selected:'Selected',selectStart:'Select an available date to set your leave start date.',selectEnd:'Now select your leave end date.',selectedDates:'Your leave dates have been selected.',startLabel:'Leave Start Date',endLabel:'Leave End Date',returnLabel:'Return to Work Date',reason:'Reason / Comments',submit:'Submit Application',back:'Back',cancelDesc:'Choose an active application to cancel.',leaveDates:'Leave Dates',action:'Action',backApps:'Back to Applications',footer:'Kinder Kids · Human Resources · Time Off Management Prototype',cancelConfirm:'Are you sure you want to cancel this application?',cancelledMsg:'The application has been cancelled.',submitted:'Your application has been submitted and is awaiting BM approval.',dateError:'Please select a valid date range. The end date must be on or after the start date.'},
+jp:{portal:'スタッフ休暇申請ポータル',login:'スタッフログイン',loginDesc:'休暇申請ページにログインしてください。',emp:'社員番号',password:'パスワード',loginBtn:'ログイン →',demo:'デモ用のため、任意のログイン情報を使用できます。',crumb:'スタッフポータル / 休暇申請',logout:'ログアウト',details:'社員情報',ph:'現在の有給休暇残日数',phsub:'有給休暇残日数（デモ用）',days:'日',make:'＋ 休暇申請',cancel:'申請のキャンセル',history:'申請履歴',list:'申請一覧',listDesc:'承認待ちの申請は、承認フローに入った順に上部に表示されます。その他の申請はその下に表示されます。',approved:'承認済み',rejected:'否認',pending:'承認待ち',cancelled:'キャンセル済み',start:'休暇開始日',end:'休暇終了日',return:'出勤再開日',status:'ステータス',updated:'最終更新日',fake:'日付および申請データはすべてデモ用の架空の情報です。',newTitle:'休暇申請',instruction:'カレンダーから休暇日を選択してください。今月から6ヶ月分を表示します。',available:'申請可能日',unavailable:'申請不可',weekend:'土日',selected:'選択中',selectStart:'申請開始日を選択してください。',selectEnd:'次に、休暇最終日を選択してください。',selectedDates:'休暇日が選択されました。',startLabel:'休暇開始日',endLabel:'休暇終了日',returnLabel:'出勤再開日',reason:'理由・コメント',submit:'申請する',back:'戻る',cancelDesc:'キャンセルする申請を選択してください。',leaveDates:'休暇日',action:'操作',backApps:'申請一覧に戻る',footer:'Kinder Kids・人事部・休暇申請ポータル（デモ）',cancelConfirm:'この申請をキャンセルしてもよろしいですか？',cancelledMsg:'申請をキャンセルしました。',submitted:'申請を送信しました。BM承認待ちです。',dateError:'有効な日付を選択してください。終了日は開始日以降の日付にしてください。'}
+};
+function txt(id,key){document.getElementById(id).textContent=T[lang][key]}
+function setLang(l){lang=l;document.documentElement.lang=l==='jp'?'ja':'en';document.getElementById('enBtn').classList.toggle('active',l==='en');document.getElementById('jpBtn').classList.toggle('active',l==='jp');
+const map={portalTitle:'portal',loginTitle:'login',loginDesc:'loginDesc',employeeLabel:'emp',passwordLabel:'password',loginBtn:'loginBtn',demoLogin:'demo',crumb:'crumb',logoutBtn:'logout',employeeDetails:'details',employeeNoText:'emp',phLabel:'ph',phSub:'phsub',daysText:'days',makeBtn:'make',cancelBtn:'cancel',historyBtn:'history',listTitle:'list',listDesc:'listDesc',legendApproved:'approved',legendRejected:'rejected',legendPending:'pending',legendCancelled:'cancelled',thStart:'start',thEnd:'end',thReturn:'return',thStatus:'status',thUpdated:'updated',fakeData:'fake',newTitle:'newTitle',calendarInstruction:'instruction',availableText:'available',unavailableText:'unavailable',weekendText:'weekend',selectedText:'selected',startLabel:'startLabel',endLabel:'endLabel',returnLabel:'returnLabel',reasonLabel:'reason',submitBtn:'submit',backNew:'back',cancelTitle:'cancel',cancelDesc:'cancelDesc',cancelDatesHead:'leaveDates',cancelReturnHead:'return',cancelStatusHead:'status',cancelActionHead:'action',backCancel:'backApps',footer:'footer'};
+Object.entries(map).forEach(([id,key])=>txt(id,key));if(!document.getElementById('newView').classList.contains('hidden'))renderCalendar();render();if(!document.getElementById('cancelView').classList.contains('hidden'))renderCancellations()}
+function login(){document.getElementById('login').classList.add('hidden');document.getElementById('dashboard').classList.remove('hidden');render();showView('list')}
+function logout(){document.getElementById('dashboard').classList.add('hidden');document.getElementById('login').classList.remove('hidden')}
+function showView(v){['list','new','cancel'].forEach(x=>document.getElementById(x+'View').classList.toggle('hidden',x!==v));document.getElementById('notice').classList.add('hidden');if(v==='new'){chosenStart=null;chosenEnd=null;['start','end','returnDate'].forEach(x=>document.getElementById(x).value='');document.getElementById('submitBtn').disabled=true;document.getElementById('selectionHint').textContent=T[lang].selectStart;renderCalendar()}if(v==='cancel')renderCancellations()}
+function statusClass(s){return s==='Approved'?'approved':s==='Not approved'?'rejected':s==='Cancelled'?'cancelled':'pending'}
+function statusText(s){if(lang==='jp')return({'Approved':'承認済み','Not approved':'否認','Cancelled':'キャンセル済み','Awaiting BM Approval':'BM承認待ち','Awaiting final Approval':'最終承認待ち'})[s]||s;return s}
+function pending(a){return a.status.startsWith('Awaiting')}
+function render(){const sorted=[...apps].sort((a,b)=>pending(a)!==pending(b)?(pending(a)?-1:1):pending(a)?a.updated.localeCompare(b.updated)||a.id-b.id:b.start.localeCompare(a.start));document.getElementById('applications').innerHTML=sorted.map(a=>`<tr><td>${a.start}</td><td>${a.end}</td><td>${a.ret}</td><td><span class="pill ${statusClass(a.status)}">${statusText(a.status)}</span></td><td>${a.updated}</td></tr>`).join('')}
+function renderCancellations(){const active=apps.filter(a=>a.status!=='Cancelled'&&a.status!=='Not approved');document.getElementById('cancellations').innerHTML=active.length?active.map(a=>`<tr><td>${a.start} – ${a.end}</td><td>${a.ret}</td><td><span class="pill ${statusClass(a.status)}">${statusText(a.status)}</span></td><td><button class="danger" onclick="cancelApplication(${a.id})">${lang==='jp'?'キャンセル':'Cancel'}</button></td></tr>`).join(''):`<tr><td colspan="4">${lang==='jp'?'キャンセル可能な申請はありません。':'No active applications to cancel.'}</td></tr>`}
+function notify(msg){const n=document.getElementById('notice');n.textContent=msg;n.classList.remove('hidden')}
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseKey(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function blocked(d){return [5,14,23].includes(d.getDate())&&d.getDay()!==0&&d.getDay()!==6}
+function renderCalendar(){const root=document.getElementById('calendarMonths'),today=new Date();today.setHours(0,0,0,0);today.setDate(1);const names=lang==='jp'?['日','月','火','水','木','金','土']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let out='';
+for(let i=0;i<6;i++){const m=new Date(today.getFullYear(),today.getMonth()+i,1),y=m.getFullYear(),mo=m.getMonth(),n=new Date(y,mo+1,0).getDate();out+=`<div class="month-name">${m.toLocaleDateString(lang==='jp'?'ja-JP':'en-GB',{month:'long',year:'numeric'})}</div><div class="month-grid">${names.map(x=>`<div class="weekday">${x}</div>`).join('')}`;for(let j=0;j<m.getDay();j++)out+='<div class="day blank"></div>';
+for(let d=1;d<=n;d++){const date=new Date(y,mo,d),key=dateKey(date),weekend=date.getDay()===0||date.getDay()===6,past=date<new Date(new Date().setHours(0,0,0,0)),unavail=blocked(date)||past,disabled=weekend||unavail,sel=key===chosenStart||key===chosenEnd,range=chosenStart&&chosenEnd&&key>chosenStart&&key<chosenEnd,cls=weekend?'weekend':unavail?'unavailable':'available';out+=`<button type="button" class="day ${cls} ${sel?'selected':''} ${range?'in-range':''}" ${disabled?'disabled':''} onclick="chooseDate('${key}')">${d}</button>`}out+='</div>'}root.innerHTML=out}
+function chooseDate(key){if(!chosenStart||chosenEnd||key<chosenStart){chosenStart=key;chosenEnd=null;document.getElementById('start').value=key;document.getElementById('end').value='';document.getElementById('returnDate').value='';document.getElementById('selectionHint').textContent=T[lang].selectEnd;document.getElementById('submitBtn').disabled=true}else{const from=parseKey(chosenStart),to=parseKey(key);let invalid=false;for(let d=new Date(from);d<=to;d.setDate(d.getDate()+1)){if(blocked(d)&&d.getDay()!==0&&d.getDay()!==6){invalid=true;break}}if(invalid){chosenStart=key;chosenEnd=null;document.getElementById('start').value=key;document.getElementById('end').value='';document.getElementById('returnDate').value='';document.getElementById('selectionHint').textContent=T[lang].selectEnd;document.getElementById('submitBtn').disabled=true}else{chosenEnd=key;document.getElementById('end').value=key;let r=new Date(to);r.setDate(r.getDate()+1);while(r.getDay()===0||r.getDay()===6)r.setDate(r.getDate()+1);document.getElementById('returnDate').value=dateKey(r);document.getElementById('selectionHint').textContent=T[lang].selectedDates;document.getElementById('submitBtn').disabled=false}}renderCalendar()}
+function submitApplication(){const start=document.getElementById('start').value,end=document.getElementById('end').value,ret=document.getElementById('returnDate').value;if(!start||!end||!ret||end<start){alert(T[lang].dateError);return}apps.push({id:nextId++,start,end,ret,status:'Awaiting BM Approval',updated:new Date().toISOString().slice(0,10),reason:document.getElementById('reason').value});render();showView('list');notify(T[lang].submitted)}
+function cancelApplication(id){if(!confirm(T[lang].cancelConfirm))return;const a=apps.find(x=>x.id===id);if(a){a.status='Cancelled';a.updated=new Date().toISOString().slice(0,10);render();renderCancellations();notify(T[lang].cancelledMsg)}}
+</script></body></html>
